@@ -1,4 +1,4 @@
-const MODEL_URL = ""; // ← 여기에 Teachable Machine 모델 링크
+const MODEL_URL = "https://teachablemachine.withgoogle.com/models/itCGd4Iqz/"; // ← 여기에 Teachable Machine 모델 링크
 
 /* ===== 1. 데이터 ===== */
 const CDN = "https://cdn.shopify.com/s/files/1/0271/7351/9412/files/";
