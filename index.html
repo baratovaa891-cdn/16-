@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>톤핏 · 퍼스널 컬러</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <button class="brand" data-tab="home">톤핏<span><i></i><i></i><i></i><i></i></span></button>
+  </header>
+
+  <!-- 1. 진단 -->
+  <main id="home" class="page active">
+    <section id="start">
+      <div class="intro">
+        <h1>나에게 맞는 색,<br>AI가 찾아 줄게요</h1>
+        <p>얼굴 사진을 올리면 퍼스널 컬러를 분석하고<br>메이크업과 코디, 오늘 날씨 옷차림까지 골라 드려요.</p>
+        <ul class="tips">
+          <li>☀️ 밝은 곳에서 찍은 사진</li>
+          <li>🙂 정면 얼굴</li>
+          <li>💄 화장·필터 없이</li>
+        </ul>
+      </div>
+
+      <div class="scanner">
+        <div class="stage" id="stage">
+          <div id="empty">
+            <span>봄 웜</span><span>여름 쿨</span><span>가을 웜</span><span>겨울 쿨</span>
+          </div>
+          <img id="photo" alt="올린 사진" hidden>
+          <div id="busy" hidden><i></i><span>AI가 분석하고 있어요</span></div>
+        </div>
+        <p id="status" role="status"></p>
+        <div class="buttons">
+          <button id="fileBtn" class="main">🖼 사진 올리고 분석하기</button>
+          <input type="file" id="file" accept="image/*" hidden>
+        </div>
+        <p class="note">컴퓨터에서는 사진을 위 칸에 끌어다 놓아도 돼요<br>🔒 사진은 서버에 올리지 않고 내 브라우저에서만 분석해요</p>
+      </div>
+    </section>
+
+    <details id="how">
+      <summary>AI는 어떻게 분석하나요?</summary>
+      <ol>
+        <li>Google Teachable Machine에 네 가지 계절의 사진을 학습시켰어요.</li>
+        <li>올린 사진을 AI가 분석해서 네 계절의 확률을 계산해요.</li>
+        <li>가장 높은 계절에 맞는 색, 메이크업, 코디를 보여 줘요.</li>
+        <li>날씨 API(Open-Meteo)로 오늘 기온을 가져와서 내 계절 색에 맞는 옷차림을 추천해요.</li>
+      </ol>
+      <p class="note">조명과 화장에 따라 결과가 달라질 수 있어요. 재미있는 참고용으로 봐 주세요.</p>
+    </details>
+
+    <section id="result" hidden>
+      <nav class="steps" aria-label="결과 페이지">
+        <button data-go="1">컬러</button>
+        <button data-go="2">메이크업·헤어</button>
+        <button data-go="3">코디</button>
+      </nav>
+
+      <!-- 1페이지: 컬러 -->
+      <div class="step" data-step="1">
+        <div id="hero">
+          <img id="me" alt="내 얼굴">
+          <p>당신의 퍼스널 컬러는</p>
+          <h2 id="seasonName"></h2>
+          <p id="desc"></p>
+          <ul id="words"></ul>
+        </div>
+        <p id="warn">결과가 확실하지 않아요. 밝은 곳에서 다시 분석해 보세요.</p>
+
+        <div class="box">
+          <h3>AI 분석 비율</h3>
+          <div id="scores"></div>
+        </div>
+
+        <h3>잘 어울리는 색</h3>
+        <div id="good" class="palette"></div>
+        <h3>피하면 좋은 색</h3>
+        <div id="bad" class="palette small"></div>
+
+        <button id="cardBtn" class="wide">💾 결과 카드 만들기</button>
+        <button class="next" data-go="2"><span><small>다음 페이지</small>메이크업 · 헤어</span><b>→</b></button>
+        <button class="back" data-again="1">↻ 다시 분석하기</button>
+      </div>
+
+      <!-- 2페이지: 메이크업 · 헤어 -->
+      <div class="step" data-step="2">
+        <h3>립 · 블러셔</h3>
+        <div id="makeup" class="products"></div>
+        <h3>헤어 컬러</h3>
+        <div id="hair" class="products"></div>
+        <p class="note">제품 사진: rom&amp;nd (sukoshi.com) · 사진을 누르면 상품 페이지가 열려요</p>
+
+        <button class="next" data-go="3"><span><small>다음 페이지</small>코디 · 쇼핑</span><b>→</b></button>
+        <button class="back" data-go="1">← 컬러 결과</button>
+      </div>
+
+      <!-- 3페이지: 코디 -->
+      <div class="step" data-step="3">
+        <div class="box" id="weatherBox">
+          <div class="wrow">
+            <h3>오늘의 날씨 코디</h3>
+            <select id="city" aria-label="도시 고르기"></select>
+          </div>
+          <div id="weather" aria-live="polite"></div>
+        </div>
+
+        <h3>추천 코디</h3>
+        <div id="outfits" class="cards"></div>
+        <p class="note">사진: Unsplash, Pexels, Pinterest</p>
+
+        <div class="box">
+          <p id="metal"></p>
+        </div>
+
+        <h3>쇼핑리스트에 담을까요?</h3>
+        <ul id="suggest" class="list"></ul>
+        <button id="addAll" class="main wide">🛍 네, 모두 담기</button>
+
+        <button class="back" data-go="2">← 메이크업 · 헤어</button>
+        <button class="wide" data-again="1">↻ 다시 분석하기</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 2. 찜 -->
+  <main id="likes" class="page">
+    <h2>찜한 코디</h2>
+    <div id="likeList" class="cards"></div>
+  </main>
+
+  <!-- 3. 쇼핑리스트 -->
+  <main id="shop" class="page">
+    <h2>쇼핑리스트</h2>
+    <form id="shopForm">
+      <input id="shopInput" placeholder="사고 싶은 것을 적어요" maxlength="40" aria-label="살 것">
+      <button class="main">추가</button>
+    </form>
+    <p id="shopInfo" class="note"></p>
+    <ul id="shopItems" class="list"></ul>
+    <button id="clearDone" class="wide">완료한 것 삭제</button>
+  </main>
+
+  <!-- 4. 기록 -->
+  <main id="records" class="page">
+    <h2>진단 기록</h2>
+    <p class="note">누르면 그때의 결과를 다시 볼 수 있어요.</p>
+    <ul id="recordList" class="list"></ul>
+    <button id="clearRecords" class="wide">전체 초기화</button>
+  </main>
+
+  <nav class="tabbar" aria-label="메뉴">
+    <button data-tab="home" class="active"><i>✨</i>진단</button>
+    <button data-tab="likes"><i>♥</i>찜<b id="likeCount"></b></button>
+    <button data-tab="shop"><i>🛍</i>쇼핑<b id="shopCount"></b></button>
+    <button data-tab="records"><i>🕘</i>기록</button>
+  </nav>
+
+  <div id="modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true">
+      <button id="close" aria-label="닫기">✕</button>
+      <div id="sheetBody"></div>
+    </div>
+  </div>
+
+  <button id="topBtn" aria-label="맨 위로" hidden>↑</button>
+  <div id="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
